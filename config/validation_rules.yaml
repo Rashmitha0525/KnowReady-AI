@@ -1,0 +1,110 @@
+# =============================================================================
+#  KnowReady AI - VALIDATION RULES
+#
+#  !!! ILLUSTRATIVE EXAMPLE RULES ONLY !!!
+#  These rules were written to develop and test the software. They are NOT
+#  the official University of Essex or research-project qualification
+#  criteria. The Project Lead's criteria and decision logic will replace
+#  them; the code reads everything from this file, so no code change is
+#  needed to swap them in.
+# =============================================================================
+
+rules_version: "0.1-illustrative"
+disclaimer: >-
+  Illustrative example rules for prototype testing only. Not official
+  University of Essex or research-project assessment criteria.
+
+# Statuses, from worst to best. A submission gets the worst status triggered
+# by any failed check.
+statuses:
+  incomplete: INCOMPLETE
+  follow_up: NEEDS FOLLOW-UP
+  ready: READY FOR AI REVIEW
+
+# Answers that must be present (Required in the Microsoft Form).
+mandatory_fields:
+  organisation_name: Organisation name (Q1)
+  contact_email: Contact email (Q2)
+  organisation_size: Organisation size (Q3)
+  process_to_improve: Process to improve (Q4)
+  processes_documented: Processes documented (Q5)
+  data_quality: Data quality rating (Q7)
+  knowledge_management_system: Knowledge management system (Q8)
+  timeline: Timeline (Q11)
+mandatory_severity: incomplete
+
+email:
+  # Pragmatic format check, not full RFC 5322.
+  pattern: '^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$'
+  severity: follow_up
+
+# Allowed answer options (copied from the Microsoft Form).
+allowed_values:
+  organisation_size:
+    values: ["1-9", "10-49", "50-249", "250+"]
+    severity: follow_up
+  processes_documented:
+    values: ["Yes, fully", "Partly", "No"]
+    severity: follow_up
+  knowledge_management_system:
+    values: ["Yes", "No", "Not sure"]
+    severity: follow_up
+  data_governance_policy:
+    values: ["Yes", "No", "Not sure"]
+    severity: follow_up
+  timeline:
+    values: ["Within 3 months", "3-6 months", "6+ months", "Not sure"]
+    severity: follow_up
+
+data_quality:
+  min: 1
+  max: 5
+  severity: follow_up
+
+# Q4 must describe a real process in enough detail to assess.
+process_description:
+  min_words: 8
+  vague_phrases:
+    - "everything"
+    - "not sure"
+    - "n/a"
+    - "na"
+    - "tbc"
+    - "various"
+    - "all of them"
+    - "general improvement"
+    - "make things better"
+    - "improve efficiency"
+  severity: follow_up
+
+# Cross-answer consistency checks (illustrative).
+consistency_rules:
+  - id: C1
+    name: Documented processes but no documentation location
+    description: >-
+      Q5 says processes are documented ("Yes, fully" or "Partly") but Q6
+      (where documentation is stored) is empty.
+    when_field: processes_documented
+    in_values: ["Yes, fully", "Partly"]
+    then_field_required: documentation_location
+    severity: follow_up
+  - id: C2
+    name: Processes not documented but a documentation location is given
+    description: >-
+      Q5 says "No" but Q6 names a storage location, so the answers disagree.
+    when_field: processes_documented
+    in_values: ["No"]
+    then_field_should_be_empty: documentation_location
+    ignore_values_like: ["none", "n/a", "na", "nowhere", "-"]
+    severity: follow_up
+  - id: C3
+    name: Highest data-quality rating without a data governance policy
+    description: >-
+      Q7 rates data quality 5/5 while Q10 says there is no documented data
+      governance policy - worth confirming with the organisation.
+    when_field: data_quality
+    in_values: [5]
+    then_field_not_in:
+      field: data_governance_policy
+      values: ["No"]
+    severity: follow_up

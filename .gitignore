@@ -1,0 +1,33 @@
+# --- Secrets -------------------------------------------------------------
+.env
+*.key
+
+# --- Real submissions and personal data: NEVER commit -------------------
+# Real Microsoft Forms exports contain organisation names and contact emails.
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Generated reports can contain organisation names, so keep them local.
+reports/*
+!reports/.gitkeep
+
+# Any Excel file outside data/synthetic is treated as potentially real data.
+*.xlsx
+!data/synthetic/*.xlsx
+~$*.xlsx
+
+# --- Python ----------------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --- Editors / OS ------------------------------------------------------------
+.DS_Store
+.idea/

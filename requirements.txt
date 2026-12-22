@@ -1,0 +1,12 @@
+# KnowReady AI - core dependencies (Phase 1: ingestion + rule-based validation)
+pandas>=2.2,<4
+openpyxl>=3.1,<4
+pydantic>=2.6,<3
+PyYAML>=6.0,<7
+python-dotenv>=1.0,<2
+
+# Testing
+pytest>=8.0,<10
+
+# Phase 2: AI review (only used when ANTHROPIC_API_KEY is set; mock mode needs nothing)
+anthropic>=0.40

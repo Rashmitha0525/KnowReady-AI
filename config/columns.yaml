@@ -1,0 +1,68 @@
+# Mapping between the Excel table columns (written by Power Automate) and the
+# internal field names used in Python. Order matches the Excel table.
+#
+# type:
+#   id        - identifier, always stored as text
+#   datetime  - submission timestamp
+#   text      - free text or a category label; must stay text (e.g. "10-49")
+#   integer   - whole number (e.g. the 1-5 rating)
+
+table_name: Responses
+
+columns:
+  - excel: Response ID
+    field: response_id
+    type: id
+    form_question: null            # added by Microsoft Forms
+  - excel: Submitted at
+    field: submitted_at
+    type: datetime
+    form_question: null            # added by Microsoft Forms
+  - excel: Organisation name
+    field: organisation_name
+    type: text
+    form_question: Q1
+  - excel: Contact email
+    field: contact_email
+    type: text
+    form_question: Q2
+  - excel: Organisation size
+    field: organisation_size
+    type: text
+    form_question: Q3
+  - excel: Process to improve
+    field: process_to_improve
+    type: text
+    form_question: Q4
+  - excel: Processes documented
+    field: processes_documented
+    type: text
+    form_question: Q5
+  - excel: Documentation location
+    field: documentation_location
+    type: text
+    form_question: Q6
+  - excel: Data quality
+    field: data_quality
+    type: integer
+    form_question: Q7
+  - excel: Knowledge management system
+    field: knowledge_management_system
+    type: text
+    form_question: Q8
+  - excel: AI tools
+    field: ai_tools
+    type: text
+    form_question: Q9
+  - excel: Data governance policy
+    field: data_governance_policy
+    type: text
+    form_question: Q10
+  - excel: Timeline
+    field: timeline
+    type: text
+    form_question: Q11
+  - excel: Status
+    field: status
+    type: text
+    form_question: null            # set to "New" by Power Automate
